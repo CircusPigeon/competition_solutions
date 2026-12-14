@@ -2,7 +2,7 @@
 #include <vector>
 #include <queue>
 #include <utility>
-#include <limits>
+#include <climits>
 using namespace std;
 
 int main () {
@@ -23,10 +23,10 @@ int main () {
 
     vector<bool> visited(n, false);
     vector<int> next(n, -1);
-    vector<int> D(n, INT_MAX);
-    priority_queue<pair<int, int> > P;
+    vector<long long> D(n, LLONG_MAX);
+    priority_queue<pair<long long, int> > P;
     D[1] = 0;
-    P.push(pair<int, int> (0, 1));
+    P.push({0LL, 1});
 
     int v, u;
     while (!P.empty()) {
@@ -42,7 +42,7 @@ int main () {
             if (!visited[u] && D[u] > D[v] + d) {
                 D[u] = D[v] + d;
                 next[u] = v;
-                P.push(pair<int, int> (-D[u], u));
+                P.push({-D[u], u});
             }
         }
     }

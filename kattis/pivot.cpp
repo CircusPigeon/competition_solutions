@@ -1,4 +1,5 @@
 #include <iostream>
+#include <climits>
 using namespace std;
 
 int main () {
@@ -11,7 +12,7 @@ int main () {
     }
 
     bool left[n], right[n];
-    int maxL = 0, minR = nums[n-1]+1;
+    long long maxL = LLONG_MIN, minR = LLONG_MAX;
     for (int i = 0; i < n; i++) {
         if (nums[i] >= maxL) {
             maxL = nums[i];

@@ -1,12 +1,12 @@
 #include <iostream>
 using namespace std;
 
-int powTwoMod (long long int n, int p) {
+long long powTwoMod (long long int n, long long p) {
     if (n == 0)
         return 1;
     if (n == 1)
         return 2 % p;
-    int r = powTwoMod(n/2, p);
+    long long r = powTwoMod(n/2, p);
     if (n % 2 == 0)
         return (r*r) % p;
     return (2*r*r) % p;

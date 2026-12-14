@@ -82,9 +82,10 @@ int main () {
                                 over = true;
                         }
                     }
-                    total += combs;
-                    if (total > overflow)
+                    if (combs > overflow - total)   // total + combs > 1e18, checked without wrapping
                         over = true;
+                    else
+                        total += combs;
                 }
             }
         }

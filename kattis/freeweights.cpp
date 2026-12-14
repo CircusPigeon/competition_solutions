@@ -1,62 +1,28 @@
-#include <iostream>
-#include <list>
-#include <vector>
-#include <algorithm>
+#include <bits/stdc++.h>
 using namespace std;
-
-int main () {
-    int n;
-    cin >> n;
-
-    vector<int> weights;
-    int row1[n], row2[n], w;
-    for (int i = 0; i < n; i++) {
-        cin >> w;
-        row1[i] = w;
-        weights.push_back(w);
+// Can every dumbbell heavier than w be paired by rolling only?
+// Lifting everything <= w frees those slots; the heavier ones that stay must already
+// appear as adjacent equal pairs in each row.
+static bool ok(const vector<int>& row, int w) {
+    int pending = -1;
+    for (int x : row) {
+        if (x <= w) continue;
+        if (pending == -1) pending = x;
+        else if (pending == x) pending = -1;
+        else return false;
     }
-    for (int i = 0; i < n; i++) {
-        cin >> w;
-        row2[i] = w;
-        weights.push_back(w);
+    return pending == -1;
+}
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; cin >> n;
+    vector<int> a(n), b(n);
+    for (auto& x : a) cin >> x;
+    for (auto& x : b) cin >> x;
+    int lo = 0, hi = 1'000'000'000;           // answer in [0, 1e9]
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (ok(a, mid) && ok(b, mid)) hi = mid; else lo = mid + 1;
     }
-
-    sort(weights.begin(), weights.end(), greater<int>());
-    bool found1, found2;
-    int max, i, j = 0;
-    while (i < 2*n && weights[i] > max) {
-        found1 = false;
-        found2 = false;
-        w = weights[i];
-        j = 0;
-        while (j < n && !found2) {
-            if (row1[j] == w) {
-                if (!found1)
-                    found1 = true;
-                else if (!found2)
-                    found2 = true;
-            }
-            else if (found1 && row1[j] < w && row1[j] > max)
-                max = row1[j];
-            j++;
-        }
-        if (found1 && !found2 && w > max)
-            max = w;
-        j = 0;
-        while (j < n && !found1 && !found2) {
-            if (row2[j] == w) {
-                if (!found1)
-                    found1 = true;
-                else if (!found2)
-                    found2 = true;
-            }
-            else if (found1 && row2[j] < w && row2[j] > max)
-                max = row2[j];
-            j++;
-        }
-        i+=2;
-    }
-
-    cout << max << "\n";
-    return 0;
+    cout << lo << "\n";
 }

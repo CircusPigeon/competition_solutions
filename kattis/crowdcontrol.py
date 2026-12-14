@@ -128,5 +128,4 @@ if __name__ == "__main__":
     if (len(blockedEdges) == 0):
         print("none")
     else: 
-        for i in range(len(blockedEdges)):
-            print(blockedEdges[i]),
+        print(" ".join(map(str, blockedEdges)))
