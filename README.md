@@ -38,7 +38,7 @@ Solutions to competitive-programming problems from [Kattis](https://open.kattis.
 | [Supercomputer](https://open.kattis.com/problems/supercomputer) | Kattis | Iterative segment tree | O(K log N) | samples + brute force |
 | [Tarifa](https://open.kattis.com/problems/tarifa) | Kattis | Arithmetic | O(N) | samples pass |
 | [Plane Ticket Pricing](https://open.kattis.com/problems/ticketpricing) | Kattis | DP over (week, seats left) | O(W·N·K) | samples pass |
-| [Turbo](https://open.kattis.com/problems/turbo) | Kattis | Selection-sort swap count | O(N²) (too slow for full limits) | samples + brute force |
+| [Turbo](https://open.kattis.com/problems/turbo) | Kattis | Fenwick tree over remaining positions | O(N log N) | samples + brute force |
 | [Two-sum](https://open.kattis.com/problems/twosum) | Kattis | Arithmetic | O(1) | samples pass |
 | [Kitchen Combinatorics](https://open.kattis.com/problems/kitchencombinatorics) | Kattis | Enumerate compatible triples, overflow-safe product | O(s·m·d·k) | samples pass |
 | [Holey N-Queens (Batman)](https://open.kattis.com/contests/cdcfy8/problems/holeynqueensbatman) | Kattis | Backtracking with row/diagonal flags | exponential, N ≤ 12 | samples pass |
